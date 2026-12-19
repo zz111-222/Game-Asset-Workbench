@@ -1,0 +1,10 @@
+fastapi==0.144.0
+uvicorn==0.53.0
+pywebview==6.2.1
+pillow==13.0.0
+numpy==2.5.3
+opencv-python-headless==4.13.0.92
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+psutil==7.2.2
+setuptools==80.9.0

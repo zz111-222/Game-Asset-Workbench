@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+qa/
+Workspace/
+Exports/
+Demo/
+.pyinstaller/

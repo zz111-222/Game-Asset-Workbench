@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Asset Workbench</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="icons.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header id="header"></header>
+  <div class="workspace">
+    <aside class="library">
+      <div id="import"></div>
+      <div id="assets" class="scroll"></div>
+    </aside>
+    <main>
+      <div id="bar"></div>
+      <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="overlay"></div>
+        <div id="message">载入素材中 · Loading assets…</div>
+        <div id="progress" hidden></div>
+      </div>
+      <section id="timeline"></section>
+    </main>
+    <aside class="inspector">
+      <div id="properties"></div>
+      <div id="controls" class="scroll"></div>
+      <div id="export"></div>
+    </aside>
+  </div>
+  <footer id="status"></footer>
+  <dialog id="dialog"></dialog>
+  <div id="toast" hidden role="status"></div>
+</body>
+</html>

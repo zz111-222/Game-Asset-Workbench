@@ -1,0 +1,62 @@
+window.addEventListener('error',event=>{
+  window.bootError = [event.message,event.filename,event.lineno,event.colno];
+});
+// Draw small local masks once so every toolbar icon inherits its control's color.
+const paths = {
+  sprite: 'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+  art: 'M3 5Q3 3 5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19Z M3 16L9 10L15 16L18 13L21 16 M15 7A1 1 0 1 0 17 7A1 1 0 1 0 15 7',
+  audio: 'M2 10V14 M6 6V18 M10 3V21 M14 8V16 M18 5V19 M22 10V14',
+  library: 'M3 4H7V20H3Z M10 4V20 M14 5L18 4L22 19L18 20Z',
+  folder: 'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22',
+  add: 'M5 12H19 M12 5V19',
+  minus: 'M5 12H19',
+  expand: 'M4 9V4H9 M15 4H20V9 M4 15V20H9 M15 20H20V15',
+  rewind: 'M5 5V19 M19 5L9 12L19 19Z',
+  forward: 'M19 5V19 M5 5L15 12L5 19Z',
+  play: 'M7 4L20 12L7 20Z',
+  pause: 'M7 5H10V19H7Z M14 5H17V19H14Z',
+  loop: 'M17 2L21 6L17 10 M21 6H7A4 4 0 0 0 3 10V12 M7 22L3 18L7 14 M3 18H17A4 4 0 0 0 21 14V12',
+  grid: 'M3 3H21V21H3Z M9 3V21 M15 3V21 M3 9H21 M3 15H21',
+  layers: 'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+  onion: 'M15 12A6.5 6.5 0 1 1 2 12A6.5 6.5 0 1 1 15 12 M22 12A6.5 6.5 0 1 1 9 12A6.5 6.5 0 1 1 22 12',
+  compare: 'M12 2V22 M9 5H5Q3 5 3 7V17Q3 19 5 19H9 M15 5H19Q21 5 21 7V17Q21 19 19 19H15 M15 9L19 5 M15 14L21 8 M15 19L21 13',
+  select: 'M6 9L12 15L18 9',
+  chevron: 'M9 6L15 12L9 18',
+  fx: 'M4 20L3 18L15 6L18 9L6 21Z M12 9L15 12 M6 2V8 M3 5H9 M19 14V20 M16 17H22 M19 2V5 M17.5 3.5H20.5',
+  help: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M9 9C9 5 16 5 15 9C15 11 12 11 12 14 M12 17V17.4',
+  edit: 'M3 6H9 M14 6H21 M3 12H14 M19 12H21 M3 18H5 M10 18H21 M9 4H13V8H9Z M14 10H18V14H14Z M5 16H9V20H5Z',
+  reset: 'M3 4V10H9 M3 10A9 9 0 1 1 5 18',
+  export: 'M12 15V3 M7 8L12 3L17 8 M4 13V19Q4 21 6 21H18Q20 21 20 19V13',
+  check: 'M4 12L10 18L20 6',
+  cross: 'M6 6L18 18 M6 18L18 6',
+  anchor: 'M12 2V7 M12 17V22 M2 12H7 M17 12H22 M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12 M11 12H13',
+  pixel: 'M3 3H9V9H3Z M9 9H15V15H9Z M15 15H21V21H15Z M3 15H9V21H3Z M15 3H21V9H15Z',
+  eyedropper: 'M4 16L14 6L18 10L8 20H4Z M12 4L20 12 M15 6L18 3Q22 1 21 6L18 9 M4 20L2 22',
+  video: 'M3 5H16V19H3Z M16 10L22 6V18L16 14',
+  cpu: 'M5 5H19V19H5Z M9 9H15V15H9Z M2 9H5 M2 15H5 M19 9H22 M19 15H22 M9 2V5 M15 2V5 M9 19V22 M15 19V22',
+  copy: 'M9 8H21V21H9Z M15 5V3H3V15H6',
+  speaker: 'M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 4Q26 12 19 20',
+  ruler: 'M3 6H21V18H3Z M7 6V12 M12 6V10 M17 6V12',
+  dots: 'M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z',
+  search: 'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10 M15 15L21 21',
+  warn: 'M12 3L22 21H2Z M12 9V13 M12 17V17.2',
+  cut: 'M10 8L20 19 M10 16L20 5 M9 7A3 3 0 1 0 3 7A3 3 0 1 0 9 7 M9 17A3 3 0 1 0 3 17A3 3 0 1 0 9 17',
+  music: 'M9 18V5L20 3V16 M9 18A3 3 0 1 1 3 18A3 3 0 1 1 9 18 M20 16A3 3 0 1 1 14 16A3 3 0 1 1 20 16',
+  palette:'M22 12C22 18 14 12 14 17C14 21 17 22 11 22A10 10 0 1 1 22 12 M7 10H8 M10 6H11 M16 7H17 M6 15H7',
+  save:'M4 4H17L21 8V20H4Z M8 4V10H16V4 M8 20V14H17V20',
+  clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M12 6V12L16 14',
+  lock:'M5 10H19V21H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 15V17'
+};
+for (const [name,path] of Object.entries(paths)) {
+  const icon = document.createElement('canvas');
+  icon.width = icon.height = 72;
+  const pen = icon.getContext('2d');
+  pen.scale(3,3);
+  pen.lineWidth = 1.8;
+  pen.lineCap = 'round';
+  pen.lineJoin = 'round';
+  const shape = new Path2D(path);
+  pen.stroke(shape);
+  if (name === 'play' || name === 'pause') pen.fill(shape);
+  document.documentElement.style.setProperty('--ic-' + name, 'url("' + icon.toDataURL() + '")');
+}
